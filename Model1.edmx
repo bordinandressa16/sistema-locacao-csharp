@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="LPAModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="cliente">
+          <Key>
+            <PropertyRef Name="codigo" />
+          </Key>
+          <Property Name="codigo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nome" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="fone" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="email" Type="varchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="locacao">
+          <Key>
+            <PropertyRef Name="codigo" />
+          </Key>
+          <Property Name="codigo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="inicio" Type="datetime" />
+          <Property Name="fim" Type="datetime" />
+          <Property Name="valortotal" Type="float" />
+          <Property Name="codveiculo" Type="int" Nullable="false" />
+          <Property Name="codcliente" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="veiculo">
+          <Key>
+            <PropertyRef Name="codigo" />
+          </Key>
+          <Property Name="codigo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="modelo" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="marca" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="valordia" Type="float" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__locacao__codclie__164452B1">
+          <End Role="cliente" Type="Self.cliente" Multiplicity="1" />
+          <End Role="locacao" Type="Self.locacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="cliente">
+              <PropertyRef Name="codigo" />
+            </Principal>
+            <Dependent Role="locacao">
+              <PropertyRef Name="codcliente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__locacao__codveic__15502E78">
+          <End Role="veiculo" Type="Self.veiculo" Multiplicity="1" />
+          <End Role="locacao" Type="Self.locacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="veiculo">
+              <PropertyRef Name="codigo" />
+            </Principal>
+            <Dependent Role="locacao">
+              <PropertyRef Name="codveiculo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="LPAModelStoreContainer">
+          <EntitySet Name="cliente" EntityType="Self.cliente" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="locacao" EntityType="Self.locacao" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="veiculo" EntityType="Self.veiculo" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__locacao__codclie__164452B1" Association="Self.FK__locacao__codclie__164452B1">
+            <End Role="cliente" EntitySet="cliente" />
+            <End Role="locacao" EntitySet="locacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK__locacao__codveic__15502E78" Association="Self.FK__locacao__codveic__15502E78">
+            <End Role="veiculo" EntitySet="veiculo" />
+            <End Role="locacao" EntitySet="locacao" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="LPAModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="cliente">
+          <Key>
+            <PropertyRef Name="codigo" />
+          </Key>
+          <Property Name="codigo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nome" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="fone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="locacao" Relationship="Self.FK__locacao__codclie__164452B1" FromRole="cliente" ToRole="locacao" />
+        </EntityType>
+        <EntityType Name="locacao">
+          <Key>
+            <PropertyRef Name="codigo" />
+          </Key>
+          <Property Name="codigo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="inicio" Type="DateTime" Precision="3" />
+          <Property Name="fim" Type="DateTime" Precision="3" />
+          <Property Name="valortotal" Type="Double" />
+          <Property Name="codveiculo" Type="Int32" Nullable="false" />
+          <Property Name="codcliente" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="cliente" Relationship="Self.FK__locacao__codclie__164452B1" FromRole="locacao" ToRole="cliente" />
+          <NavigationProperty Name="veiculo" Relationship="Self.FK__locacao__codveic__15502E78" FromRole="locacao" ToRole="veiculo" />
+        </EntityType>
+        <EntityType Name="veiculo">
+          <Key>
+            <PropertyRef Name="codigo" />
+          </Key>
+          <Property Name="codigo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="modelo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="marca" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="valordia" Type="Double" Nullable="false" />
+          <NavigationProperty Name="locacao" Relationship="Self.FK__locacao__codveic__15502E78" FromRole="veiculo" ToRole="locacao" />
+        </EntityType>
+        <Association Name="FK__locacao__codclie__164452B1">
+          <End Role="cliente" Type="Self.cliente" Multiplicity="1" />
+          <End Role="locacao" Type="Self.locacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="cliente">
+              <PropertyRef Name="codigo" />
+            </Principal>
+            <Dependent Role="locacao">
+              <PropertyRef Name="codcliente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__locacao__codveic__15502E78">
+          <End Role="veiculo" Type="Self.veiculo" Multiplicity="1" />
+          <End Role="locacao" Type="Self.locacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="veiculo">
+              <PropertyRef Name="codigo" />
+            </Principal>
+            <Dependent Role="locacao">
+              <PropertyRef Name="codveiculo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="LPAEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="cliente" EntityType="Self.cliente" />
+          <EntitySet Name="locacao" EntityType="Self.locacao" />
+          <EntitySet Name="veiculo" EntityType="Self.veiculo" />
+          <AssociationSet Name="FK__locacao__codclie__164452B1" Association="Self.FK__locacao__codclie__164452B1">
+            <End Role="cliente" EntitySet="cliente" />
+            <End Role="locacao" EntitySet="locacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK__locacao__codveic__15502E78" Association="Self.FK__locacao__codveic__15502E78">
+            <End Role="veiculo" EntitySet="veiculo" />
+            <End Role="locacao" EntitySet="locacao" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="LPAModelStoreContainer" CdmEntityContainer="LPAEntities">
+          <EntitySetMapping Name="cliente">
+            <EntityTypeMapping TypeName="LPAModel.cliente">
+              <MappingFragment StoreEntitySet="cliente">
+                <ScalarProperty Name="codigo" ColumnName="codigo" />
+                <ScalarProperty Name="nome" ColumnName="nome" />
+                <ScalarProperty Name="fone" ColumnName="fone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="locacao">
+            <EntityTypeMapping TypeName="LPAModel.locacao">
+              <MappingFragment StoreEntitySet="locacao">
+                <ScalarProperty Name="codigo" ColumnName="codigo" />
+                <ScalarProperty Name="inicio" ColumnName="inicio" />
+                <ScalarProperty Name="fim" ColumnName="fim" />
+                <ScalarProperty Name="valortotal" ColumnName="valortotal" />
+                <ScalarProperty Name="codveiculo" ColumnName="codveiculo" />
+                <ScalarProperty Name="codcliente" ColumnName="codcliente" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="veiculo">
+            <EntityTypeMapping TypeName="LPAModel.veiculo">
+              <MappingFragment StoreEntitySet="veiculo">
+                <ScalarProperty Name="codigo" ColumnName="codigo" />
+                <ScalarProperty Name="modelo" ColumnName="modelo" />
+                <ScalarProperty Name="marca" ColumnName="marca" />
+                <ScalarProperty Name="valordia" ColumnName="valordia" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
